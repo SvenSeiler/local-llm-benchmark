@@ -1,0 +1,4 @@
+external/
+runs/
+__pycache__/
+.pytest_cache/

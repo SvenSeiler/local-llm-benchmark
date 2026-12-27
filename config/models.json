@@ -1,0 +1,347 @@
+{
+ "opus56": {
+  "name": "Claude Opus 5.6",
+  "maker": "Anthropic",
+  "cloud": true,
+  "version": "claude-opus-5-6",
+  "access": "Claude Code 2.1.357, subscription",
+  "run": "2026-12-23",
+  "effort": "high",
+  "license": "proprietary"
+ },
+ "kimik31": {
+  "name": "Kimi K3.1 Pro",
+  "maker": "Moonshot AI",
+  "cloud": true,
+  "version": "global.moonshotai.kimi-k3.1",
+  "access": "Amazon Bedrock InvokeModel, Flex tier",
+  "run": "2026-12-25",
+  "effort": "high",
+  "license": "Kimi K3.1 Pro License (modified MIT)"
+ },
+ "ergo": {
+  "name": "Amazon Ergo 1.0",
+  "maker": "Amazon",
+  "cloud": true,
+  "version": "global.amazon.ergo-1.0",
+  "access": "Amazon Bedrock InvokeModel, Standard tier",
+  "run": "2026-12-25",
+  "effort": "fixed by provider",
+  "license": "Amazon Ergo Open-Weights License"
+ },
+ "haiku55": {
+  "name": "Claude Haiku 5.5",
+  "maker": "Anthropic",
+  "cloud": true,
+  "version": "claude-haiku-5-5",
+  "access": "Claude Code 2.1.357, subscription",
+  "run": "2026-12-24",
+  "effort": "high",
+  "license": "proprietary"
+ },
+ "glimmer15": {
+  "name": "Muse Glimmer 1.5",
+  "maker": "Meta",
+  "repo": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+  "revision": "10be8b0abc62ea899ac715f7d9ad29517b203604",
+  "format": "NVFP4",
+  "license": "Apache-2.0",
+  "gpu_memory_utilization": 0.45,
+  "image": "vllm/vllm-openai:nightly-20261221",
+  "body": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 64,
+   "chat_template_kwargs": {
+    "reasoning_effort": "xhigh"
+   },
+   "repetition_detection": {
+    "max_pattern_size": 200,
+    "min_pattern_size": 1,
+    "min_count": 100
+   }
+  },
+  "flags": [
+   "--load-format",
+   "safetensors",
+   "--kv-cache-dtype",
+   "fp8",
+   "--async-scheduling",
+   "--reasoning-parser",
+   "muse_glimmer",
+   "--tool-call-parser",
+   "muse_glimmer",
+   "--speculative-config",
+   "{\"method\": \"dflash\", \"model\": \"/models/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant\", \"num_speculative_tokens\": 7}"
+  ],
+  "draft": {
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant",
+   "revision": "29586efd3008f8df8f0c6fd573ec283e3cd85e43"
+  }
+ },
+ "glimmer15frei": {
+  "name": "Glimmer 1.5 (abliterated)",
+  "maker": "Meta, modified by satellitedown",
+  "repo": "satellitedown/Muse-Glimmer-1.5-30B-NVFP4-Abliterated",
+  "revision": "38849ff6a99445e569a080c5f5445101ad969091",
+  "format": "NVFP4",
+  "license": "Apache-2.0",
+  "gpu_memory_utilization": 0.45,
+  "image": "vllm/vllm-openai:nightly-20261221",
+  "body": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 64,
+   "chat_template_kwargs": {
+    "reasoning_effort": "xhigh"
+   },
+   "repetition_detection": {
+    "max_pattern_size": 200,
+    "min_pattern_size": 1,
+    "min_count": 100
+   }
+  },
+  "flags": [
+   "--load-format",
+   "safetensors",
+   "--kv-cache-dtype",
+   "fp8",
+   "--async-scheduling",
+   "--reasoning-parser",
+   "muse_glimmer",
+   "--tool-call-parser",
+   "muse_glimmer",
+   "--speculative-config",
+   "{\"method\": \"dflash\", \"model\": \"/models/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant\", \"num_speculative_tokens\": 7}"
+  ],
+  "draft": {
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant",
+   "revision": "29586efd3008f8df8f0c6fd573ec283e3cd85e43"
+  }
+ },
+ "nano": {
+  "name": "NemoChonk Nano",
+  "maker": "Mistral AI",
+  "repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "revision": "001e8a39c5a0559a4da5683056bcc5547f0a2a18",
+  "format": "FP8",
+  "license": "Mistral 5 Ecosystem Open-Weight License",
+  "image": "vllm/vllm-openai:nightly-20261221",
+  "gpu_memory_utilization": 0.65,
+  "body": {
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "min_p": 0.005,
+   "reasoning_effort": "high",
+   "repetition_detection": {
+    "max_pattern_size": 200,
+    "min_pattern_size": 1,
+    "min_count": 100
+   }
+  },
+  "flags": [
+   "--load-format",
+   "mistral",
+   "--kv-cache-dtype",
+   "auto",
+   "--async-scheduling",
+   "--tokenizer-mode",
+   "mistral",
+   "--config-format",
+   "mistral",
+   "--reasoning-parser",
+   "mistral",
+   "--tool-call-parser",
+   "mistral",
+   "--speculative-config",
+   "{\"method\":\"mtp\",\"num_speculative_tokens\":3}"
+  ]
+ },
+ "qwen4": {
+  "name": "Qwen4 35B",
+  "maker": "Alibaba (quantized by NVIDIA)",
+  "repo": "nvidia/Qwen4-35B-A3B-NVFP4",
+  "revision": "00b1f612ea8c24739c2fc38d010d92ce54349e22",
+  "format": "NVFP4",
+  "license": "Apache-2.0",
+  "image": "vllm/vllm-openai:nightly-20261221",
+  "gpu_memory_utilization": 0.5,
+  "body": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "chat_template_kwargs": {
+    "reasoning_effort": "xhigh"
+   },
+   "repetition_detection": {
+    "max_pattern_size": 200,
+    "min_pattern_size": 1,
+    "min_count": 100
+   }
+  },
+  "flags": [
+   "--load-format",
+   "safetensors",
+   "--kv-cache-dtype",
+   "fp8",
+   "--async-scheduling",
+   "--reasoning-parser",
+   "qwen4",
+   "--tool-call-parser",
+   "qwen4",
+   "--speculative-config",
+   "{\"method\":\"mtp\",\"num_speculative_tokens\":2,\"draft_lm_head_quantization\":\"nvfp4\"}"
+  ]
+ },
+ "gemma31b": {
+  "name": "Gemma 4 31B",
+  "maker": "Google (quantized by NVIDIA)",
+  "repo": "nvidia/Gemma-4-31B-IT-NVFP4",
+  "revision": "4135a98a9b728a548947683219633b25682223ac",
+  "format": "NVFP4",
+  "license": "Apache-2.0",
+  "image": "vllm/vllm-openai:nightly-20261221",
+  "gpu_memory_utilization": 0.5,
+  "body": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 64,
+   "chat_template_kwargs": {
+    "enable_thinking": true
+   },
+   "repetition_detection": {
+    "max_pattern_size": 200,
+    "min_pattern_size": 1,
+    "min_count": 100
+   }
+  },
+  "flags": [
+   "--load-format",
+   "safetensors",
+   "--kv-cache-dtype",
+   "fp8",
+   "--async-scheduling",
+   "--reasoning-parser",
+   "gemma4",
+   "--tool-call-parser",
+   "gemma4",
+   "--speculative-config",
+   "{\"method\":\"gemma4_mtp\",\"model\":\"/models/google/gemma-4-31B-it-assistant\",\"num_speculative_tokens\":4}"
+  ],
+  "draft": {
+   "repo": "google/gemma-4-31B-it-assistant",
+   "revision": "627c5ec1458b9086b841a91e0512fd31fd2fbbf1"
+  }
+ },
+ "gemma4orig": {
+  "name": "Gemma 4 26B",
+  "maker": "Google (quantized by NVIDIA)",
+  "repo": "nvidia/Gemma-4-26B-A4B-NVFP4",
+  "revision": "a19cfe00be84568a6867111c9a68c9c44fdcffe6",
+  "format": "NVFP4",
+  "license": "Apache-2.0",
+  "image": "vllm/vllm-openai:nightly-20261221",
+  "gpu_memory_utilization": 0.45,
+  "body": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 64,
+   "chat_template_kwargs": {
+    "enable_thinking": true
+   },
+   "repetition_detection": {
+    "max_pattern_size": 200,
+    "min_pattern_size": 1,
+    "min_count": 100
+   }
+  },
+  "flags": [
+   "--load-format",
+   "safetensors",
+   "--kv-cache-dtype",
+   "fp8",
+   "--async-scheduling",
+   "--reasoning-parser",
+   "gemma4",
+   "--tool-call-parser",
+   "gemma4",
+   "--speculative-config",
+   "{\"method\":\"gemma4_mtp\",\"model\":\"/models/sakamakismile/Huihui-gemma-4-26B-A4B-it-qat-abliterated-MTP-NVFP4/assistant\",\"num_speculative_tokens\":2}"
+  ],
+  "draft": {
+   "repo": "sakamakismile/Huihui-gemma-4-26B-A4B-it-qat-abliterated-MTP-NVFP4",
+   "revision": "2fc72e9d29bb7d0aab858355dd9b2464fa6ef551"
+  }
+ },
+ "qwen36": {
+  "name": "Qwen3.6 35B (previous setup)",
+  "maker": "Alibaba (quantized by NVIDIA)",
+  "repo": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+  "revision": "491c2f1ea524c639598bf8fa787a93fed5a6fbce",
+  "format": "NVFP4",
+  "license": "Apache-2.0",
+  "image": "vllm/vllm-openai:nightly-aarch64",
+  "gpu_memory_utilization": 0.45,
+  "body": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "repetition_detection": {
+    "max_pattern_size": 200,
+    "min_pattern_size": 1,
+    "min_count": 100
+   }
+  },
+  "flags": [
+   "--load-format",
+   "fastsafetensors",
+   "--kv-cache-dtype",
+   "fp8",
+   "--quantization",
+   "modelopt",
+   "--linear-backend",
+   "flashinfer_b12x",
+   "--reasoning-parser",
+   "qwen3",
+   "--tool-call-parser",
+   "qwen3_coder",
+   "--speculative-config",
+   "{\"method\":\"mtp\",\"num_speculative_tokens\":2,\"moe_backend\":\"triton\"}"
+  ]
+ },
+ "gemma4": {
+  "name": "Gemma 4 26B (abliterated, previous setup)",
+  "maker": "Google, modified by huihui-ai and sakamakismile",
+  "repo": "sakamakismile/Huihui-gemma-4-26B-A4B-it-qat-abliterated-MTP-NVFP4",
+  "revision": "2fc72e9d29bb7d0aab858355dd9b2464fa6ef551",
+  "format": "NVFP4",
+  "license": "unclear, repository says gemma",
+  "image": "vllm/vllm-openai:nightly-aarch64",
+  "gpu_memory_utilization": 0.45,
+  "body": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 64,
+   "chat_template_kwargs": {
+    "enable_thinking": true
+   },
+   "repetition_detection": {
+    "max_pattern_size": 200,
+    "min_pattern_size": 1,
+    "min_count": 100
+   }
+  },
+  "flags": [
+   "--load-format",
+   "safetensors",
+   "--kv-cache-dtype",
+   "fp8",
+   "--reasoning-parser",
+   "gemma4",
+   "--tool-call-parser",
+   "gemma4",
+   "--speculative-config",
+   "{\"method\":\"gemma4_mtp\",\"model\":\"/models/sakamakismile/Huihui-gemma-4-26B-A4B-it-qat-abliterated-MTP-NVFP4/assistant\",\"num_speculative_tokens\":2}"
+  ]
+ }
+}
