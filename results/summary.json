@@ -166,10 +166,10 @@
    "partial_pct": 80.6
   },
   "coding": {
-   "solved": 20,
-   "solved_98k_window": 20,
-   "of": 21,
-   "tokens_per_task": 29510
+   "solved": 24,
+   "solved_98k_window": 24,
+   "of": 25,
+   "tokens_per_task": 30356
   },
   "tokens_per_second": 126.1,
   "minutes_per_tool_task": 1.4,

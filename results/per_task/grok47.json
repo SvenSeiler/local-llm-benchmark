@@ -239,11 +239,11 @@
   {"question_id": "arc191_a", "difficulty": "medium", "passed": true, "completion_tokens": 67201, "latency_s": 799.25, "finish_reason": "stop", "fail_reason": ""},
   {"question_id": "arc196_d", "difficulty": "hard", "passed": false, "completion_tokens": null, "latency_s": null, "finish_reason": "no_answer", "fail_reason": "no answer from the provider"},
   {"question_id": "arc193_d", "difficulty": "hard", "passed": false, "completion_tokens": null, "latency_s": null, "finish_reason": "no_answer", "fail_reason": "no answer from the provider"},
-  {"question_id": "abc390_g", "difficulty": "hard", "passed": false, "completion_tokens": null, "latency_s": null, "finish_reason": "no_answer", "fail_reason": "no answer from the provider"},
+  {"question_id": "abc390_g", "difficulty": "hard", "passed": true, "completion_tokens": 48305, "latency_s": 404.59, "finish_reason": "stop", "fail_reason": ""},
   {"question_id": "arc195_d", "difficulty": "hard", "passed": false, "completion_tokens": null, "latency_s": null, "finish_reason": "no_answer", "fail_reason": "no answer from the provider"},
-  {"question_id": "abc397_d", "difficulty": "hard", "passed": false, "completion_tokens": null, "latency_s": null, "finish_reason": "no_answer", "fail_reason": "no answer from the provider"},
-  {"question_id": "abc395_f", "difficulty": "hard", "passed": false, "completion_tokens": null, "latency_s": null, "finish_reason": "no_answer", "fail_reason": "no answer from the provider"},
-  {"question_id": "abc394_e", "difficulty": "hard", "passed": false, "completion_tokens": null, "latency_s": null, "finish_reason": "no_answer", "fail_reason": "no answer from the provider"}
+  {"question_id": "abc397_d", "difficulty": "hard", "passed": true, "completion_tokens": 13973, "latency_s": 129.79, "finish_reason": "stop", "fail_reason": ""},
+  {"question_id": "abc395_f", "difficulty": "hard", "passed": true, "completion_tokens": 13577, "latency_s": 105.4, "finish_reason": "stop", "fail_reason": ""},
+  {"question_id": "abc394_e", "difficulty": "hard", "passed": true, "completion_tokens": 63329, "latency_s": 614.95, "finish_reason": "stop", "fail_reason": ""}
  ],
  "omniscience": [
   {"id": "4", "grade": "correct", "tokens": 2754, "seconds": 30.3},
