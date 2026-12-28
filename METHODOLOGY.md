@@ -51,14 +51,32 @@ stored, and are identical for every model. The price is a larger margin of error
   Ergo was repeated with 131,072 output tokens, the maximum on Bedrock. Limits that belong to a test (50 steps in AutomationBench) were kept.
 - **Endless loops** are stopped when a pattern of up to 200 tokens repeats 100 times (vLLM `repetition_detection`). They count as not solved.
 - **Sampling and reasoning level as recommended by the maker**, not one setting for all. Exact values: `config/models.json`.
-- **Cloud models** ran with effort "high" and the sampling defaults of the provider.
+- **Cloud models** ran with effort "high" and the sampling defaults of the provider. Exceptions, only in the two tool-use tests: Kimi K3.1 Pro ran with effort "max", and
+  Amazon Ergo 1.0 with temperature 1.0 and top_p 0.99 as its model card recommends.
 
 ### How the cloud models were called
 
-- **Claude Opus 5.6 and Claude Haiku 5.5** ran through Claude Code on a subscription: one fresh process per conversation, without plugins, memory or built-in tools.
+- **Claude Opus 5.6, Claude Sonnet 5.6 and Claude Haiku 5.5** ran through Claude Code on a subscription: one fresh process per conversation, without plugins, memory or built-in tools.
   The tools of the benchmark were connected via MCP. A short preamble by Claude Code (date, operating system) and a larger context window remained.
   This connector is not part of the repository: subscription access is meant for a person's own use. To repeat it, use the Claude API with any OpenAI-compatible gateway.
-- **Kimi K3.1 Pro and Amazon Ergo 1.0** ran on Amazon Bedrock through `scripts/bedrock_bridge.py`.
+- **GPT-6.3 Astra, Grok 4.7, Kimi K3.1 Pro and Amazon Ergo 1.0** ran on Amazon Bedrock through `scripts/bedrock_bridge.py`: Kimi over InvokeModel, the others over Converse.
+  Coding, knowledge and German of Ergo are from the run of 25 December over InvokeModel. These are single questions, so no reasoning can get lost between steps.
+- **Refused questions:** the Claude service refused 18 (Opus) and 84 (Sonnet) harmless questions of the German test, probably because of the instruction to think step by step.
+  Only these were asked again without that instruction. One per model was refused again and counts as wrong. With the original wording alone, the values were 84.4 % and 62.5 %.
+- **Missing answers:** on some coding tasks, Grok sent reasoning for seven to eight minutes and then nothing more, without an error. After one retry such a task counts as not measured, not as wrong.
+  The missing tasks are probably the harder ones, so Grok's share of solved coding tasks is likely too high.
+
+## Correction of 28 December 2026
+
+The first version of these results contained tool-use values for two cloud models that were too low or not measured with the best settings:
+
+| Model | Problem | All five trials | One trial |
+|---|---|---|---|
+| Amazon Ergo 1.0 | The bridge used InvokeModel, which drops the reasoning blocks. Between two tool steps the model lost its train of thought. | 17 → 23 of 30 (p = 0.15) | 35 → 32 of 60 (p = 0.45) |
+| Kimi K3.1 Pro | Effort "high" instead of "max", the default of the maker. | 22 → 28 of 30 (p = 0.03) | 36 → 38 of 60 (p = 0.77) |
+
+Both tests were repeated completely for both models, and the new values count. The old runs are in `results/superseded/`. For local models, vLLM passes the reasoning on, this was checked. Their values stay.
+
 
 ## Three corrections to the AutomationBench start
 
@@ -76,7 +94,7 @@ The harness itself is unmodified and pinned. `scripts/start_automationbench.py` 
 
 - Intervals: Wilson, 95 %.
 - Comparison of two models: exact McNemar test, two-sided, on the same tasks. It only looks at tasks where one model succeeds and the other fails.
-  Several comparisons were made without a correction, so a p-value close to 0.05 would be weak evidence. None of the significant ones is close.
+  Eleven comparisons were made without a correction, so a p-value close to 0.05 is weak evidence. That applies to GPT-6.3 (0.039), Kimi (0.021) and Sonnet (0.012).
 - Tokens per second in the main table: output tokens divided by model time, per request, during the 1.0.6 test. Minutes per task: median.
 
 ## Costs
@@ -84,7 +102,7 @@ The harness itself is unmodified and pinned. `scripts/start_automationbench.py` 
 - **Local:** (device price + setup) / five years + power, divided by the active hours. Base case: an assumed device price of 3,500 EUR (price level of mid 2026), 400 EUR for eight hours of setup,
   0.40 EUR per kWh, 100 W under load (an estimate, not measured at the plug), 45 W idle (ServeTheHome measured [42 to 47 W](https://www.servethehome.com/asus-ascent-gx10-review-a-new-nvidia-gb10-solution/4/)), six active hours per day.
   That is 0.45 EUR per active hour. Prices have risen since: in December 2026 the device started at 7,021 EUR. Your own numbers: `python3 scripts/costs.py 7021 6`.
-- **Cloud:** tokens used times list price on 25 December 2026. Kimi ran on the Flex tier at half price. Claude ran on a subscription; the table shows the same tokens at API list prices.
+- **Cloud:** tokens used times list price on 25 December 2026, for GPT-6.3, Grok and Sonnet on 28 December 2026. Kimi ran on the Flex tier at half price. Claude ran on a subscription; the table shows the same tokens at API list prices.
 - **Per solved run:** cost of the 150 runs of the five-trial test divided by the runs that passed.
 - The idle time of a lightly used machine is included in the local price. With one active hour per day, the local price per run rises several times over.
 

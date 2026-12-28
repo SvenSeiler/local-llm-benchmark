@@ -9,25 +9,56 @@
   "effort": "high",
   "license": "proprietary"
  },
+ "sonnet56": {
+  "name": "Claude Sonnet 5.6",
+  "maker": "Anthropic",
+  "cloud": true,
+  "version": "claude-sonnet-5-6",
+  "access": "Claude Code 2.1.357, subscription",
+  "run": "2026-12-28",
+  "effort": "high",
+  "license": "proprietary"
+ },
+ "gpt63": {
+  "name": "GPT-6.3 Astra",
+  "maker": "OpenAI",
+  "cloud": true,
+  "version": "global.openai.gpt-6.3-astra",
+  "access": "Amazon Bedrock Converse, Standard tier",
+  "run": "2026-12-28",
+  "effort": "high",
+  "license": "proprietary"
+ },
  "kimik31": {
   "name": "Kimi K3.1 Pro",
   "maker": "Moonshot AI",
   "cloud": true,
   "version": "global.moonshotai.kimi-k3.1",
   "access": "Amazon Bedrock InvokeModel, Flex tier",
-  "run": "2026-12-25",
-  "effort": "high",
+  "run": "2026-12-28",
+  "effort": "max for tool use; high for coding, knowledge and German (run of 2026-12-25)",
   "license": "Kimi K3.1 Pro License (modified MIT)"
+ },
+ "grok47": {
+  "name": "Grok 4.7",
+  "maker": "xAI",
+  "cloud": true,
+  "version": "global.xai.grok-4.7",
+  "access": "Amazon Bedrock Converse, Standard tier",
+  "run": "2026-12-28",
+  "effort": "high",
+  "license": "proprietary"
  },
  "ergo": {
   "name": "Amazon Ergo 1.0",
   "maker": "Amazon",
   "cloud": true,
   "version": "global.amazon.ergo-1.0",
-  "access": "Amazon Bedrock InvokeModel, Standard tier",
-  "run": "2026-12-25",
+  "access": "Amazon Bedrock Converse, Standard tier",
+  "run": "2026-12-28",
   "effort": "fixed by provider",
-  "license": "Amazon Ergo Open-Weights License"
+  "license": "Amazon Ergo Open-Weights License",
+  "sampling": "tool use: temperature 1.0, top_p 0.99; coding, knowledge and German: provider defaults via InvokeModel (run of 2026-12-25)"
  },
  "haiku55": {
   "name": "Claude Haiku 5.5",

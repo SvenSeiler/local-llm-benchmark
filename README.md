@@ -18,7 +18,10 @@ The machine is an ASUS Ascent GX10 with the **NVIDIA GB10 Grace Blackwell Superc
 | Tokens per second per request, four in parallel | 37 | 140 |
 | Cost per solved run in the five-trial test | about 1 cent | about 41 cents |
 
-Close in coding and in single attempts, clearly behind in reliability and knowledge. All twelve models, intervals and significance tests: [RESULTS.md](RESULTS.md).
+Close in coding and in single attempts, clearly behind in reliability and knowledge. All fifteen models, intervals and significance tests: [RESULTS.md](RESULTS.md).
+**Corrected on 28 December 2026:** the tool-use values of Kimi K3.1 Pro and Amazon Ergo 1.0 were measured with unsuitable settings and have been replaced, see
+[the correction](METHODOLOGY.md#correction-of-28-december-2026). Claude Sonnet 5.6, GPT-6.3 Astra and Grok 4.7 are new. The local models are not affected.
+
 How it was measured, why, and where the limits are: [METHODOLOGY.md](METHODOLOGY.md).
 
 These values are **not comparable** with the official leaderboards of the benchmarks used. The reasons are in the methodology.
@@ -53,7 +56,7 @@ scripts/run_suite.sh glimmer15
 
 `run_suite.sh` works with any OpenAI-compatible endpoint: `scripts/run_suite.sh my-model https://host/v1 model-name`. Finished parts are kept, so it can be
 interrupted. Try it first with `LIMIT=2 STEPS="knowledge judge" scripts/run_suite.sh ...`. A new model needs an entry in `config/models.json` for its sampling and server flags.
-For Amazon Bedrock see `scripts/bedrock_bridge.py`, it stops at a spending limit.
+For Amazon Bedrock see `scripts/bedrock_bridge.py`, it stops at a spending limit (needs `pip install botocore`).
 
 Tasks that end because the context window is full (`"finish_reason": "length"`) were repeated with `scripts/serve.sh <key> 262144`. To do the same, remove those rows from
 `runs/<key>/coding.jsonl` and start `STEPS=coding scripts/run_suite.sh <key>` again.
@@ -70,6 +73,7 @@ Tasks that end because the context window is full (`"finish_reason": "length"`) 
 | `config/*-tasks.txt` | the fixed samples |
 | `data/` | knowledge and German questions, prompts, checksums |
 | `results/per_task/` | one row per task, trial and model |
+| `results/superseded/` | the replaced tool-use runs of Kimi and Ergo |
 | `scripts/` | setup, server, tests, evaluation, costs, charts |
 | `charts/` | all charts as PNG, SVG and EPS |
 

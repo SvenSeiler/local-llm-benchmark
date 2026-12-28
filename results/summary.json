@@ -16,7 +16,7 @@
   "hours": {
    "automationbench_1_0": 0.31,
    "automationbench_1_5": 0.82,
-   "omniscience_german": 0.22,
+   "omniscience_german": 0.23,
    "livecodebench": 0.04
   },
   "tools_five_trials": {
@@ -31,7 +31,7 @@
    "not_attempted": 39,
    "incorrect": 33
   },
-  "german_pct": 84.4,
+  "german_pct": 86.7,
   "cent_per_solved_run": 40.9,
   "vs_glimmer15": {
    "only_glimmer15": 0,
@@ -39,11 +39,91 @@
    "p": 0.002
   }
  },
+ "sonnet56": {
+  "tools_one_trial": {
+   "solved": 23,
+   "of": 60,
+   "partial_pct": 78.6
+  },
+  "coding": {
+   "solved": 26,
+   "solved_98k_window": 26,
+   "of": 30,
+   "tokens_per_task": 2118
+  },
+  "tokens_per_second": 166.7,
+  "minutes_per_tool_task": 0.8,
+  "hours": {
+   "automationbench_1_0": 0.26,
+   "automationbench_1_5": 0.72,
+   "omniscience_german": 0.19,
+   "livecodebench": 0.03
+  },
+  "tools_five_trials": {
+   "solved_all_5": 29,
+   "of": 30,
+   "single_runs_pct": 99.3,
+   "partial_pct": 100.0
+  },
+  "knowledge": {
+   "correct": 212,
+   "partial": 2,
+   "not_attempted": 47,
+   "incorrect": 39
+  },
+  "german_pct": 80.8,
+  "cent_per_solved_run": 19.9,
+  "vs_glimmer15": {
+   "only_glimmer15": 1,
+   "only_other": 10,
+   "p": 0.0117
+  }
+ },
+ "gpt63": {
+  "tools_one_trial": {
+   "solved": 31,
+   "of": 60,
+   "partial_pct": 84.9
+  },
+  "coding": {
+   "solved": 29,
+   "solved_98k_window": 29,
+   "of": 30,
+   "tokens_per_task": 1477
+  },
+  "tokens_per_second": 45.8,
+  "minutes_per_tool_task": 0.9,
+  "hours": {
+   "automationbench_1_0": 0.45,
+   "automationbench_1_5": 0.77,
+   "omniscience_german": 0.38,
+   "livecodebench": 0.06
+  },
+  "tools_five_trials": {
+   "solved_all_5": 28,
+   "of": 30,
+   "single_runs_pct": 98.7,
+   "partial_pct": 99.1
+  },
+  "knowledge": {
+   "correct": 189,
+   "partial": 6,
+   "not_attempted": 42,
+   "incorrect": 63
+  },
+  "german_pct": 84.4,
+  "cent_per_solved_run": 40.5,
+  "vs_glimmer15": {
+   "only_glimmer15": 2,
+   "only_other": 10,
+   "p": 0.0386
+  }
+ },
  "kimik31": {
   "tools_one_trial": {
-   "solved": 36,
+   "solved": 38,
    "of": 60,
-   "partial_pct": 89.3
+   "partial_pct": 92.4
   },
   "coding": {
    "solved": 28,
@@ -51,19 +131,19 @@
    "of": 30,
    "tokens_per_task": 13389
   },
-  "tokens_per_second": 193.7,
-  "minutes_per_tool_task": 0.5,
+  "tokens_per_second": 213.5,
+  "minutes_per_tool_task": 1.4,
   "hours": {
-   "automationbench_1_0": 0.16,
-   "automationbench_1_5": 0.41,
+   "automationbench_1_0": 0.46,
+   "automationbench_1_5": 1.1,
    "omniscience_german": 0.2,
    "livecodebench": 0.11
   },
   "tools_five_trials": {
-   "solved_all_5": 22,
+   "solved_all_5": 28,
    "of": 30,
-   "single_runs_pct": 88.7,
-   "partial_pct": 97.7
+   "single_runs_pct": 96.0,
+   "partial_pct": 99.9
   },
   "knowledge": {
    "correct": 145,
@@ -72,18 +152,57 @@
    "incorrect": 114
   },
   "german_pct": 80.2,
-  "cent_per_solved_run": 20.2,
+  "cent_per_solved_run": 42.3,
   "vs_glimmer15": {
-   "only_glimmer15": 3,
+   "only_glimmer15": 1,
+   "only_other": 9,
+   "p": 0.0215
+  }
+ },
+ "grok47": {
+  "tools_one_trial": {
+   "solved": 24,
+   "of": 60,
+   "partial_pct": 80.6
+  },
+  "coding": {
+   "solved": 20,
+   "solved_98k_window": 20,
+   "of": 21,
+   "tokens_per_task": 29510
+  },
+  "tokens_per_second": 126.1,
+  "minutes_per_tool_task": 1.4,
+  "hours": {
+   "automationbench_1_0": 0.54,
+   "automationbench_1_5": 0.93,
+   "omniscience_german": 2.19
+  },
+  "tools_five_trials": {
+   "solved_all_5": 18,
+   "of": 30,
+   "single_runs_pct": 88.0,
+   "partial_pct": 97.9
+  },
+  "knowledge": {
+   "correct": 163,
+   "partial": 3,
+   "not_attempted": 36,
+   "incorrect": 98
+  },
+  "german_pct": 79.1,
+  "cent_per_solved_run": 37.7,
+  "vs_glimmer15": {
+   "only_glimmer15": 7,
    "only_other": 5,
-   "p": 0.7266
+   "p": 0.7744
   }
  },
  "ergo": {
   "tools_one_trial": {
-   "solved": 35,
+   "solved": 32,
    "of": 60,
-   "partial_pct": 88.0
+   "partial_pct": 87.5
   },
   "coding": {
    "solved": 25,
@@ -91,19 +210,19 @@
    "of": 30,
    "tokens_per_task": 42729
   },
-  "tokens_per_second": 312.3,
-  "minutes_per_tool_task": 2.1,
+  "tokens_per_second": 267.9,
+  "minutes_per_tool_task": 2.0,
   "hours": {
-   "automationbench_1_0": 0.76,
-   "automationbench_1_5": 1.46,
+   "automationbench_1_0": 0.59,
+   "automationbench_1_5": 1.11,
    "omniscience_german": 0.41,
    "livecodebench": 0.25
   },
   "tools_five_trials": {
-   "solved_all_5": 17,
+   "solved_all_5": 23,
    "of": 30,
-   "single_runs_pct": 85.3,
-   "partial_pct": 98.1
+   "single_runs_pct": 95.3,
+   "partial_pct": 99.7
   },
   "knowledge": {
    "correct": 115,
@@ -112,10 +231,10 @@
    "incorrect": 94
   },
   "german_pct": 78.2,
-  "cent_per_solved_run": 25.8,
+  "cent_per_solved_run": 21.0,
   "vs_glimmer15": {
-   "only_glimmer15": 8,
-   "only_other": 5,
+   "only_glimmer15": 5,
+   "only_other": 8,
    "p": 0.5811
   }
  },

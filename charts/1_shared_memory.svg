@@ -39,7 +39,7 @@ Q 11.52 80.64 11.52 85.68
 L 11.52 131.04 
 Q 11.52 136.08 17.0496 136.08 
 z
-" clip-path="url(#pa05365e791)" style="fill: #666666"/>
+" clip-path="url(#p25abf53281)" style="fill: #666666"/>
    </g>
    <g id="patch_3">
     <path d="M 171.8784 136.08 
@@ -52,7 +52,7 @@ Q 166.3488 80.64 166.3488 85.68
 L 166.3488 131.04 
 Q 166.3488 136.08 171.8784 136.08 
 z
-" clip-path="url(#pa05365e791)" style="fill: #257de0"/>
+" clip-path="url(#p25abf53281)" style="fill: #257de0"/>
    </g>
    <g id="patch_4">
     <path d="M 17.0496 231.84 
@@ -65,7 +65,7 @@ Q 11.52 171.36 11.52 176.4
 L 11.52 226.8 
 Q 11.52 231.84 17.0496 231.84 
 z
-" clip-path="url(#pa05365e791)" style="fill: #e7e7e7"/>
+" clip-path="url(#p25abf53281)" style="fill: #e7e7e7"/>
    </g>
    <g id="patch_5">
     <path d="M 171.8784 231.84 
@@ -78,7 +78,7 @@ Q 166.3488 171.36 166.3488 176.4
 L 166.3488 226.8 
 Q 166.3488 231.84 171.8784 231.84 
 z
-" clip-path="url(#pa05365e791)" style="fill: #e7e7e7"/>
+" clip-path="url(#p25abf53281)" style="fill: #e7e7e7"/>
    </g>
    <g id="patch_6">
     <path d="M 321.1776 136.08 
@@ -91,7 +91,7 @@ Q 315.648 80.64 315.648 85.68
 L 315.648 131.04 
 Q 315.648 136.08 321.1776 136.08 
 z
-" clip-path="url(#pa05365e791)" style="fill: #666666"/>
+" clip-path="url(#p25abf53281)" style="fill: #666666"/>
    </g>
    <g id="patch_7">
     <path d="M 459.4176 136.08 
@@ -104,7 +104,7 @@ Q 453.888 80.64 453.888 85.68
 L 453.888 131.04 
 Q 453.888 136.08 459.4176 136.08 
 z
-" clip-path="url(#pa05365e791)" style="fill: #257de0"/>
+" clip-path="url(#p25abf53281)" style="fill: #257de0"/>
    </g>
    <g id="patch_8">
     <path d="M 321.1776 231.84 
@@ -117,7 +117,7 @@ Q 315.648 171.36 315.648 176.4
 L 315.648 226.8 
 Q 315.648 231.84 321.1776 231.84 
 z
-" clip-path="url(#pa05365e791)" style="fill: #e7e7e7"/>
+" clip-path="url(#p25abf53281)" style="fill: #e7e7e7"/>
    </g>
    <g id="text_1">
     <!-- PC with a graphics card -->
@@ -2165,7 +2165,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pa05365e791">
+  <clipPath id="p25abf53281">
    <rect x="11.52" y="45.36" width="552.96" height="201.6"/>
   </clipPath>
  </defs>

@@ -48,16 +48,17 @@ def rows(ax, ms):
     ax.spines[["top", "right", "bottom"]].set_visible(False)
 
 
-def bars(name, title, sub, solved, of):
+def bars(name, title, sub, solved, of, asked=lambda e: None):
     """Share of solved tasks with 95 % interval."""
-    ms = sorted((m for m in S if solved(S[m]) is not None), key=lambda m: -solved(S[m]))
+    ms = sorted((m for m in S if solved(S[m]) is not None), key=lambda m: -solved(S[m]) / (asked(S[m]) or of))
     fig, ax = plt.subplots(figsize=(8, 1.5 + 0.34 * len(ms)))
     for i, m in enumerate(ms):
         k = solved(S[m])
-        lo, hi = wilson(k, of)
-        ax.barh(i, 100 * k / of, height=0.62, color=color(m))
+        n = asked(S[m]) or of
+        lo, hi = wilson(k, n)
+        ax.barh(i, 100 * k / n, height=0.62, color=color(m))
         ax.plot([abs(lo), hi], [i, i], color=INK, lw=1.1)
-        ax.text(max(hi, 100 * k / of) + 1.5, i, f"{k} of {of}", va="center", fontsize=9)
+        ax.text(max(hi, 100 * k / n) + 1.5, i, f"{k} of {n}" + ("*" if n < of else ""), va="center", fontsize=9)
     rows(ax, ms)
     ax.set_xlim(0, 114)
     ax.set_xticks(range(0, 101, 20))
@@ -83,7 +84,7 @@ def knowledge():
     save(fig, "5_knowledge", "Knowledge: correct, wrong, or honest about not knowing", "AA-Omniscience, 300 difficult questions", [(c, t) for c, t, _ in parts])
 
 
-def scatter(name, title, sub, x, xlabel, offsets, left=1.25):
+def scatter(name, title, sub, x, xlabel, offsets, left=1.25, right=1.35):
     ms = [m for m in S if "tools_five_trials" in S[m]]
     fig, ax = plt.subplots(figsize=(8, 4.8))
     for m in ms:
@@ -93,7 +94,7 @@ def scatter(name, title, sub, x, xlabel, offsets, left=1.25):
         ax.annotate(NAME[m], (px, py), (dx, dy), textcoords="offset points", ha=ha, va="center", fontsize=9)
     xs = [x(S[m]) for m in ms]
     ax.set_xscale("log")
-    ax.set_xlim(min(xs) / left, max(xs) * 1.35)
+    ax.set_xlim(min(xs) / left, max(xs) * right)
     ax.set_ylim(-1.5, 32)
     ax.grid(color=GRID, lw=0.8)
     ax.spines[["top", "right"]].set_visible(False)
@@ -144,10 +145,10 @@ if __name__ == "__main__":
     bars("2_tool_use_five_trials", "Tool use: solved five times out of five", "AutomationBench 1.5: 30 tasks, solved only if all 5 trials pass. Line = 95 % interval",
          lambda e: e.get("tools_five_trials", {}).get("solved_all_5"), 30)
     bars("3_tool_use_one_trial", "Tool use: solved in one attempt", "AutomationBench 1.0.6: 60 other tasks, one trial each. Line = 95 % interval", lambda e: e["tools_one_trial"]["solved"], 60)
-    bars("4_coding", "Coding", "LiveCodeBench: 30 medium and hard tasks, one trial each. Line = 95 % interval", lambda e: e["coding"]["solved"], 30)
+    bars("4_coding", "Coding", "LiveCodeBench: 30 medium and hard tasks. Line = 95 % interval. * Other answers never arrived", lambda e: e["coding"]["solved"], 30, lambda e: e["coding"]["of"])
     knowledge()
     scatter("6_quality_speed", "Quality and speed", "Five-trial tool-use test; tokens per second per request, four requests in parallel", lambda e: e["tokens_per_second"],
-            "Tokens per second (logarithmic)", {"glimmer15frei": (-10, 5, "right"), "glimmer15": (10, -4, "left"), "ergo": (-10, 0, "right"), "haiku55": (-10, 0, "right")})
+            "Tokens per second (logarithmic)", {"glimmer15frei": (-10, 5, "right"), "glimmer15": (10, -4, "left"), "ergo": (-10, 0, "right"), "haiku55": (-10, 0, "right"), "sonnet56": (10, 5, "left"), "opus56": (-10, 4, "right"), "kimik31": (10, -5, "left")})
     scatter("7_quality_cost", "Quality and cost", "Five-trial tool-use test. Local: device, setup and power over 5 years at 6 active hours per day", lambda e: e["cent_per_solved_run"],
-            "Euro cent per solved run (logarithmic)", {"glimmer15frei": (-10, 6, "right"), "glimmer15": (-10, -5, "right"), "gemma31b": (-10, 0, "right"), "opus56": (-10, 0, "right")}, 4.2)
+            "Euro cent per solved run (logarithmic)", {"glimmer15frei": (-10, 6, "right"), "glimmer15": (-10, -5, "right"), "gemma31b": (-10, 0, "right"), "opus56": (-10, 6, "right"), "gpt63": (-10, -5, "right"), "kimik31": (10, -4, "left"), "sonnet56": (-10, 0, "right"), "grok47": (-10, 0, "right"), "ergo": (-10, 0, "right")}, 4.2, 2.6)
     print(f"{len(list(OUT.glob('*.png')))} charts in {OUT}")

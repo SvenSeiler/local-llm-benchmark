@@ -11,7 +11,7 @@ LOAD_W, IDLE_W = 100, 45         # load is an estimate, not measured at the plug
 POWER = 0.40                     # EUR per kWh
 USD_PER_EUR = 1.0695             # ECB reference rate, 24 December 2026
 # USD for the 150 runs of the five-trial test. Claude ran on a subscription, this is the same usage at API list prices.
-CLOUD_USD = {"opus56": 65.56, "kimik31": 28.80, "ergo": 35.30, "haiku55": 2.88}
+CLOUD_USD = {"opus56": 65.56, "haiku55": 2.88, "sonnet56": 31.68, "gpt63": 64.12, "grok47": 53.28, "kimik31": 65.12, "ergo": 32.04}
 
 
 def per_active_hour(price=PRICE + SETUP, active=ACTIVE):

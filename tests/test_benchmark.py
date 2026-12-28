@@ -8,6 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import aggregate
+import bedrock_bridge
 import coding
 import knowledge
 
@@ -26,6 +27,19 @@ def test_every_model_ran_the_same_tasks():
     for key, field in (("automationbench_1_0", "task"), ("automationbench_1_5", "task"), ("livecodebench", "question_id"), ("omniscience", "id"), ("german", "id")):
         sets = {frozenset(r[field] for r in d[key]) for d in map(raw, aggregate.MODELS) if key in d}
         assert len(sets) == 1, key
+
+
+def test_bridge_returns_the_reasoning_of_earlier_steps():
+    """Regression: dropping these blocks between two tool steps cost Ergo and Grok their train of thought."""
+    think = {"reasoningContent": {"reasoningText": {"text": "hm", "signature": "s"}}}
+    call = {"toolUse": {"toolUseId": "t1", "name": "f", "input": {"a": 1}}}
+    first = bedrock_bridge.from_converse({"output": {"message": {"content": [think, call]}}, "stopReason": "tool_use",
+                                          "usage": {"inputTokens": 1, "outputTokens": 2, "cacheReadInputTokens": 3}})
+    assert first["usage"]["prompt_tokens"] == 4 and first["choices"][0]["finish_reason"] == "tool_calls"
+    body = bedrock_bridge.to_converse({"messages": [{"role": "user", "content": "x"}, first["choices"][0]["message"],
+                                                    {"role": "tool", "tool_call_id": "t1", "content": "ok"}]})
+    assert body["messages"][1]["content"] == [think, call]
+    assert body["messages"][2]["content"][0]["toolResult"]["toolUseId"] == "t1"
 
 
 def test_mcnemar():
